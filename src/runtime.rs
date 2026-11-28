@@ -2,9 +2,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use wasm_bindgen::{closure::Closure, JsCast, JsValue};
-use web_sys::{
-    console, Document, Event, HtmlElement, HtmlIFrameElement, HtmlInputElement, Url,
-};
+use web_sys::{console, Document, Event, HtmlElement, HtmlIFrameElement, HtmlInputElement, Url};
 
 fn required<T: JsCast>(document: &Document, id: &str) -> Result<T, JsValue> {
     let element = document
@@ -39,8 +37,7 @@ fn is_html_file(name: &str) -> bool {
 }
 
 pub fn init() -> Result<(), JsValue> {
-    let window = web_sys::window()
-        .ok_or_else(|| JsValue::from_str("No hay ventana del navegador"))?;
+    let window = web_sys::window().ok_or_else(|| JsValue::from_str("No hay ventana del navegador"))?;
     let document = window
         .document()
         .ok_or_else(|| JsValue::from_str("No hay documento HTML"))?;
