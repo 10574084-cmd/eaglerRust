@@ -37,7 +37,8 @@ fn is_html_file(name: &str) -> bool {
 }
 
 pub fn init() -> Result<(), JsValue> {
-    let window = web_sys::window().ok_or_else(|| JsValue::from_str("No hay ventana del navegador"))?;
+    let window =
+        web_sys::window().ok_or_else(|| JsValue::from_str("No hay ventana del navegador"))?;
     let document = window
         .document()
         .ok_or_else(|| JsValue::from_str("No hay documento HTML"))?;
